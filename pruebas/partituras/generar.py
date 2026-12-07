@@ -210,6 +210,17 @@ OBRAS.append(dict(archivo='06-preludio-bach', titulo='Preludio en Do mayor (c. 1
                   compas=(2, 4), tempo=66, derecha=_d, izquierda=_i))
 
 
+# 9. Las Mañanitas — canción tradicional mexicana (primera estrofa), con acordes de Sol, Re7 y Do
+_m = ['Re4', 'Re4', 'Sol4', 'Sol4', 'Fa#4', 'Sol4', 'La4', 'Fa#4', 'Sol4', 'La4', 'Si4', 'Sol4', 'La4', 'Si4', 'Do5',
+      'Do5', 'Do5', 'Do5', 'Si4', 'La4', 'Sol4', 'Fa#4', 'La4', 'Sol4', 'Fa#4', 'Sol4', 'La4', 'Si4', 'Do5', 'La4', 'Sol4']
+_r = [0.5, 0.5, 1, 0.5, 0.5, 0.5, 0.5, 2, 0.5, 0.5, 1, 0.5, 0.5, 1, 2,
+      0.5, 0.5, 1, 0.5, 0.5, 0.5, 0.5, 1, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 3]
+_G, _D7, _C = ['Sol2', 'Si2', 'Re3'], ['Fa#2', 'Do3', 'Re3'], ['Sol2', 'Do3', 'Mi3']
+OBRAS.append(dict(archivo='09-las-mananitas', titulo='Las Mañanitas', autor='Tradicional mexicana',
+                  compas=(3, 4), anacrusa=1, armadura=1, tempo=84, derecha=seguido(_m, _r),
+                  izquierda=[(None, 1)] + [(a, 3) for a in [_G, _D7, _G, _C, _G, _G, _D7, _G]]))
+
+
 if __name__ == '__main__':
     aqui = os.path.dirname(os.path.abspath(__file__))
     destino = os.path.join(aqui, '..', '..', 'partituras')

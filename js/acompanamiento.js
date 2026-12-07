@@ -45,6 +45,12 @@ export function armonizar(eventos, tonica = 0) {
   });
 }
 
+// Acordes fijos de la lección ("armonia": un grado por nota, 'I' | 'IV' | 'V'), o los que elige armonizar.
+function acordesDe(leccion, eventos, tonica) {
+  if (Array.isArray(leccion.armonia) && leccion.armonia.length === eventos.length) return leccion.armonia;
+  return armonizar(eventos, tonica);
+}
+
 // Convierte cualquier lección con melodía en una lista de { midi, tiempos, volumen }.
 export function melodiaDe(leccion) {
   if (leccion.figuras) {
@@ -82,7 +88,7 @@ export function programarCancion(ctx, leccion, nodos, { acompanar = true, tempo 
   const inicio = ctx.currentTime + 0.15;
   const tonica = tonicaDe(leccion);
   ACORDES = esMenor(leccion) ? MENOR : MAYOR;
-  const acordes = armonizar(eventos, tonica);
+  const acordes = acordesDe(leccion, eventos, tonica);
   const midis = eventos.filter((e) => e.midi != null).map((e) => e.midi);
   const grave = Math.min(...midis) < 60;
   const baseBajo = 36;                 // Do2
@@ -137,7 +143,7 @@ export function acordeEnVivo(ctx, leccion, indice, nodos) {
   const eventos = melodiaDe(leccion);
   const tonica = tonicaDe(leccion);
   ACORDES = esMenor(leccion) ? MENOR : MAYOR;
-  const acordes = armonizar(eventos, tonica);
+  const acordes = acordesDe(leccion, eventos, tonica);
   const nombre = acordes[indice];
   if (!nombre) return;
   const grave = eventos.some((e) => e.midi != null && e.midi < 60);

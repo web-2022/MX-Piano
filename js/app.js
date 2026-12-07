@@ -749,6 +749,7 @@ $('#archivo-partitura').addEventListener('change', (e) => {
 const PARTITURAS_GRATIS = [
   { archivo: '01-estrellita.musicxml', titulo: 'Estrellita, ¿dónde estás?', nivel: 'Muy fácil' },
   { archivo: '08-oda-a-la-alegria-dos-manos.musicxml', titulo: 'Oda a la alegría (Beethoven)', nivel: 'Muy fácil' },
+  { archivo: '09-las-mananitas.musicxml', titulo: 'Las Mañanitas', nivel: 'Fácil' },
   { archivo: '02-cancion-de-cuna-brahms.musicxml', titulo: 'Canción de cuna (Brahms)', nivel: 'Fácil' },
   { archivo: '07-minueto-en-sol-petzold.musicxml', titulo: 'Minueto en Sol (Petzold)', nivel: 'Fácil' },
   { archivo: '03-canon-pachelbel.musicxml', titulo: 'Canon en Re (Pachelbel)', nivel: 'Intermedio' },

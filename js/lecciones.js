@@ -31,6 +31,8 @@
 //   pulso: 1.5                          (ritmo: cada cuántas negras suena el clic; 1,5 en 6/8 y 3/8)
 //   tiempos: [..]                       (canciones: duración de cada nota, para "Escuchar la canción"
 //                                        con acompañamiento. Si falta, todas duran 1 y la última 2)
+//   armonia: ['I', 'V', ...]            (canciones: acorde de cada nota para el acompañamiento: I, IV o V
+//                                        de la tonalidad. Si falta, Pianito los elige solo)
 //   tempo: 90                           (canciones: velocidad al escucharlas; ritmo: pulsos por minuto)
 //   subdividir: true                    (ritmo: el metrónomo marca también la mitad del pulso, "ti-ti")
 //   compas: 3                           (ritmo: pulsos por compás; por defecto 4)
@@ -624,6 +626,18 @@ export const MUNDOS = [
         consejo: 'El ♯ al inicio, sobre la línea de Fa, avisa que todos los Fa se tocan Fa♯ aunque la nota no lo diga.',
       },
       {
+        id: 'n12-mananitas', titulo: 'Las Mañanitas', emoji: '🎂',
+        tipo: 'cancion', ayudaVisual: true, teclado: [60, 76], tonalidad: 'sol', tempo: 84,
+        notas: ['Re4', 'Re4', 'Sol4', 'Sol4', 'Fa#4', 'Sol4', 'La4', 'Fa#4', 'Sol4', 'La4', 'Si4', 'Sol4', 'La4', 'Si4', 'Do5',
+                'Do5', 'Do5', 'Do5', 'Si4', 'La4', 'Sol4', 'Fa#4', 'La4', 'Sol4', 'Fa#4', 'Sol4', 'La4', 'Si4', 'Do5', 'La4', 'Sol4'],
+        tiempos: [0.5, 0.5, 1, 0.5, 0.5, 0.5, 0.5, 2, 0.5, 0.5, 1, 0.5, 0.5, 1, 2,
+                  0.5, 0.5, 1, 0.5, 0.5, 0.5, 0.5, 1, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 3],
+        dedos: [1, 1, 2, 2, 1, 2, 3, 1, 2, 3, 4, 2, 3, 4, 5, 5, 5, 5, 4, 3, 2, 1, 3, 2, 1, 2, 3, 4, 5, 3, 2],
+        armonia: ['I', 'I', 'I', 'I', 'I', 'I', 'I', 'V', 'V', 'V', 'I', 'I', 'I', 'I', 'IV', 'IV', 'IV',
+                  'I', 'I', 'I', 'I', 'I', 'I', 'I', 'I', 'I', 'V', 'V', 'V', 'V', 'I'],
+        consejo: '¡La canción de los cumpleaños! Empieza con dos Re abajo, con el pulgar; después la mano se acomoda con el pulgar en Fa♯ y cada dedo tiene su tecla hasta Do. Va en tres tiempos, como un vals suave.',
+      },
+      {
         id: 'n12-5', titulo: 'Oda a la alegría en Sol', emoji: '🏆', premio: true,
         tipo: 'cancion', ayudaVisual: false, posicion: 'Sol4', teclado: [60, 76], tonalidad: 'sol',
         notas: ['Si4', 'Si4', 'Do5', 'Re5', 'Re5', 'Do5', 'Si4', 'La4', 'Sol4', 'Sol4', 'La4', 'Si4', 'Si4', 'La4', 'La4'],
@@ -825,6 +839,15 @@ export const MUNDOS = [
                   ['La3', 'Fa4'], ['Fa4'], ['Fa4'], ['Fa4'], ['Fa4'], ['Do3', 'Mi4'], ['Mi4'], ['Mi4'],
                   ['Mi4'], ['Sol3', 'Re4'], ['Re4'], ['Mi4'], ['Sol3', 'Re4'], ['Sol4']],
         consejo: '¡La canción completa con bajo! Cuando la izquierda baja a La, la derecha está en Fa.',
+      },
+      {
+        id: 'n16-mananitas', titulo: 'Las Mañanitas a dos manos', emoji: '🎂', mano: 'ambas',
+        tipo: 'acordes', teclado: [48, 72],
+        acordes: [['Re4'], ['Re4'], ['Sol3', 'Sol4'], ['Sol4'], ['Fa#4'], ['Sol4'], ['La4'], ['Re3', 'Fa#4'], ['Sol4'], ['La4'],
+                  ['Sol3', 'Si4'], ['Sol4'], ['La4'], ['Si4'], ['Do3', 'Do5'], ['Do5'], ['Do5'],
+                  ['Sol3', 'Do5'], ['Si4'], ['La4'], ['Sol4'], ['Fa#4'], ['Sol3', 'La4'], ['Sol4'], ['Fa#4'], ['Sol4'],
+                  ['Re3', 'La4'], ['Si4'], ['Do5'], ['La4'], ['Sol3', 'Sol4']],
+        consejo: 'La izquierda toca un bajo al comienzo de cada compás: Sol en casa, Re cuando la canción se va de paseo y Do en "rey David". Si cuesta, primero que toque solo la izquierda mientras cantan la canción.',
       },
     ],
   },
