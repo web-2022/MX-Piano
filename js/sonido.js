@@ -10,17 +10,35 @@ function tono(ctx, frecuencia, inicio, duracion, volumen = 0.3, nodos = null) {
   salida.connect(ctx.destination);
 
   // Timbre sencillo parecido a un piano: fundamental + armónicos que bajan.
-  [[1, 1], [2, 0.45], [3, 0.2], [4, 0.1]].forEach(([armonico, amplitud]) => {
+  const armonicos = [[1, 1], [2, 0.45], [3, 0.2], [4, 0.1]];
+  let sonando = armonicos.length;
+  armonicos.forEach(([armonico, amplitud]) => {
     const osc = ctx.createOscillator();
     osc.type = 'sine';
     osc.frequency.value = frecuencia * armonico;
     const g = ctx.createGain();
     g.gain.value = amplitud;
     osc.connect(g).connect(salida);
+    // Al terminar se desconecta todo: en Safari (iPad) los nodos que quedan conectados no se
+    // liberan nunca, y tras muchas notas la página se queda sin memoria y se recarga.
+    osc.onended = () => {
+      liberar(osc, nodos);
+      try { g.disconnect(); } catch { /* ya */ }
+      if (--sonando === 0) { try { salida.disconnect(); } catch { /* ya */ } }
+    };
     osc.start(inicio);
     osc.stop(inicio + duracion + 0.05);
     nodos?.push(osc);
   });
+}
+
+// Desconecta un nodo que ya sonó y lo quita de la lista de lo programado.
+function liberar(nodo, nodos) {
+  try { nodo.disconnect(); } catch { /* ya */ }
+  if (nodos) {
+    const i = nodos.indexOf(nodo);
+    if (i >= 0) nodos.splice(i, 1);
+  }
 }
 
 export function tocarNota(ctx, midi, duracion = 1.2, volumen = 0.3) {
@@ -63,12 +81,16 @@ export function programarClic(ctx, cuando, acento, nodos, volumen = 1) {
   const g = ctx.createGain();
   g.gain.value = (acento ? 0.9 : 0.5) * volumen;
   fuente.connect(filtro).connect(g).connect(ctx.destination);
+  fuente.onended = () => {
+    liberar(fuente, nodos);
+    try { filtro.disconnect(); g.disconnect(); } catch { /* ya */ }
+  };
   fuente.start(cuando);
   nodos?.push(fuente);
 }
 
 export function detenerTodo(nodos) {
-  for (const n of nodos || []) {
+  for (const n of [...(nodos || [])]) {
     try { n.stop(); } catch { /* ya terminó */ }
   }
   if (nodos) nodos.length = 0;

@@ -212,7 +212,7 @@ export async function reproducir(ctx, frases, { aguda = false } = {}) {
       fuente.buffer = item.buffer;
       fuente.playbackRate.value = velocidad;
       fuente.connect(ctx.destination);
-      fuente.onended = resolver;
+      fuente.onended = () => { try { fuente.disconnect(); } catch { /* ya */ } resolver(); };
       fuente.start(0, item.inicio, item.duracion);
       setTimeout(resolver, (item.duracion / velocidad) * 1000 + 500); // por si onended no llega
     });

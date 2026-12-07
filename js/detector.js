@@ -246,6 +246,7 @@ export class NucleoDetector {
     // --- Estabilidad: misma nota y sin deslizarse ---
     if (midi !== null && midi === this.candidato) {
       this.historialTono.push(midiExacto);
+      if (this.historialTono.length > 120) this.historialTono.splice(0, this.historialTono.length - 120); // ~2 s
     } else {
       this.candidato = midi;
       this.historialTono = midi === null ? [] : [midiExacto];
@@ -334,12 +335,22 @@ export class Detector {
   get umbralRms() { return this.nucleo.umbralRms; }
   set umbralRms(v) { this.nucleo.umbralRms = v; }
 
-  async iniciar(ctx) {
+  // Si ya se está abriendo el micrófono, devuelve esa misma espera (no abre dos a la vez).
+  iniciar(ctx) {
+    if (!this._abriendo) this._abriendo = this._iniciar(ctx).finally(() => { this._abriendo = null; });
+    return this._abriendo;
+  }
+
+  async _iniciar(ctx) {
     this.ctx = ctx;
-    this.stream = await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
+    // Cierra el micrófono anterior (el iPad lo corta al salir de la app) antes de usar el nuevo.
+    this.cerrarMicrofono();
+    this.stream = stream;
     const fuente = ctx.createMediaStreamSource(this.stream);
+    this.fuente = fuente;
 
     // Rama para el tono: sin graves de ruido (aire, golpes en la mesa) ni siseo agudo.
     const pasaAltos = ctx.createBiquadFilter();
@@ -369,6 +380,13 @@ export class Detector {
       this.activo = true;
       this._bucle();
     }
+  }
+
+  cerrarMicrofono() {
+    try { this.fuente?.disconnect(); } catch { /* ya */ }
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.fuente = null;
+    this.stream = null;
   }
 
   // En iPad el micrófono se corta al salir de la app. Devuelve true si hay que reiniciarlo.
